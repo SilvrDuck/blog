@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not found" description="That page doesn’t exist." canonical="/404">
+  <main id="main" class="container error-page">
+    <h1>Not found</h1>
+    <p>That page doesn’t exist — it may have moved, or it never did.</p>
+    <p class="links">
+      <a href="/">Read the latest post</a> · <a href="/archive">Browse the archive</a>
+    </p>
+  </main>
+
+  <style>
+    .error-page {
+      text-align: center;
+      padding-block: var(--space-8);
+    }
+    .error-page h1 {
+      font-size: clamp(2rem, 1.6rem + 2vw, 3rem);
+      margin-bottom: var(--space-4);
+    }
+    .links {
+      margin-top: var(--space-5);
+      font-family: var(--font-sans);
+    }
+  </style>
+</BaseLayout>

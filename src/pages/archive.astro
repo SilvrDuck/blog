@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts, formatDate } from '../lib/posts';
+import { allTags } from '../lib/tags';
+
+const posts = await getPosts();
+const tags = allTags();
+---
+
+<BaseLayout
+  title="Archive"
+  description="Every article on thvi.ch, newest first."
+  canonical="/archive"
+>
+  <main id="main" class="container archive">
+    <h1>Archive</h1>
+
+    <nav class="tag-filters" aria-label="Filter by tag">
+      <a href="/archive" data-tag-link>all</a>
+      {
+        tags.map((tag) => (
+          <a href={`/archive?tag=${encodeURIComponent(tag)}`} data-tag-link={tag}>
+            {tag}
+          </a>
+        ))
+      }
+    </nav>
+
+    <ol class="archive-list" data-archive-list>
+      {
+        posts.map((post) => (
+          <li class="archive-entry" data-tags={post.tags.join(' ')}>
+            <h2 class="entry-title">
+              <a href={post.url}>{post.title}</a>
+            </h2>
+            <p class="entry-date">
+              <time datetime={post.originallyPostedOn.toISOString()}>
+                {formatDate(post.originallyPostedOn)}
+              </time>
+            </p>
+            <p class="entry-tldr">{post.tldr}</p>
+            {post.tags.length > 0 && (
+              <ul class="entry-tags">
+                {post.tags.map((tag) => (
+                  <li>
+                    <a href={`/archive?tag=${encodeURIComponent(tag)}`} data-tag-link={tag}>
+                      {tag}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="archive-empty" data-archive-empty hidden>No articles with this tag.</p>
+  </main>
+
+  <script>
+    import '../scripts/archive-filter.ts';
+  </script>
+
+  <style>
+    .archive h1 {
+      font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+      margin-bottom: var(--space-5);
+    }
+    .tag-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--rule);
+    }
+    .tag-filters a {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 0.15rem 0.7rem;
+    }
+    .tag-filters a:hover {
+      color: var(--ink);
+      border-color: var(--accent-line);
+    }
+    .tag-filters a[data-active] {
+      color: var(--paper);
+      background: var(--accent-line);
+      border-color: var(--accent-line);
+    }
+
+    .archive-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: var(--space-6);
+    }
+    .entry-title {
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+    .entry-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .entry-title a:hover {
+      color: var(--accent);
+    }
+    .entry-date {
+      margin-top: 0.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+    }
+    .entry-tldr {
+      margin-top: var(--space-2);
+      max-width: var(--measure);
+      color: var(--ink-muted);
+    }
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      padding: 0;
+      list-style: none;
+    }
+    .entry-tags a {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      text-decoration: none;
+    }
+    .entry-tags a:hover {
+      color: var(--accent);
+    }
+    .archive-empty {
+      font-family: var(--font-sans);
+      color: var(--ink-faint);
+    }
+  </style>
+</BaseLayout>

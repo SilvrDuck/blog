@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so article dates can be derived from Git commits.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Validate content
+        run: pnpm validate
+
+      - name: Typecheck
+        run: pnpm check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Links and accessibility
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          pnpm preview &
+          preview_pid=$!
+          for _ in $(seq 1 30); do
+            curl -sf http://localhost:4321/ >/dev/null && break
+            sleep 1
+          done
+          pnpm test:links
+          pnpm test:a11y
+          kill "$preview_pid"

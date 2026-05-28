@@ -1,0 +1,97 @@
+---
+import { formatDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+
+<header class="article-meta">
+  <h1>{post.title}</h1>
+  <p class="dateline">
+    <span class="label">Originally posted on</span>
+    <time datetime={post.originallyPostedOn.toISOString()}>
+      {formatDate(post.originallyPostedOn)}
+    </time>
+    {
+      post.showEdited && (
+        <>
+          <span class="sep" aria-hidden="true">
+            ·
+          </span>
+          <span class="label">Edited on</span>
+          <time datetime={post.editedOn.toISOString()}>{formatDate(post.editedOn)}</time>
+        </>
+      )
+    }
+  </p>
+  <p class="tldr">{post.tldr}</p>
+  {
+    post.tags.length > 0 && (
+      <ul class="tags" aria-label="Tags">
+        {post.tags.map((tag) => (
+          <li>
+            <a href={`/archive?tag=${encodeURIComponent(tag)}`}>{tag}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</header>
+
+<style>
+  .article-meta {
+    margin-bottom: var(--space-6);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.8rem);
+    line-height: 1.12;
+    margin-bottom: var(--space-4);
+  }
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4em;
+    font-family: var(--font-sans);
+    color: var(--ink-faint);
+  }
+  .dateline .label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+  }
+  .dateline time {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  .tldr {
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+    font-size: 1.22rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .tags a {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.15rem 0.65rem;
+  }
+  .tags a:hover {
+    color: var(--ink);
+    border-color: var(--accent-line);
+  }
+</style>

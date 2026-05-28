@@ -1,0 +1,16 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { getLatestPost, getAdjacent } from '../lib/posts';
+import { render } from 'astro:content';
+
+// The homepage is the latest post, rendered in full in the same reading
+// environment as its canonical page. Its canonical URL stays `/`; the article's
+// own canonical is `/<slug>`.
+const post = await getLatestPost();
+const { older, newer } = await getAdjacent(post.slug);
+const { Content } = await render(post.entry);
+---
+
+<ArticleLayout post={post} older={older} newer={newer} canonical="/">
+  <Content />
+</ArticleLayout>

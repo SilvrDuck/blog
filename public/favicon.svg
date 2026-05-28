@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .ink {
+      fill: #1f1c18;
+    }
+    .gold {
+      fill: #b07d2b;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ink {
+        fill: #ece5d7;
+      }
+      .gold {
+        fill: #d8a63f;
+      }
+    }
+  </style>
+  <rect class="ink" x="6" y="6.5" width="20" height="3.4" rx="0.6" />
+  <rect class="ink" x="14.3" y="6.5" width="3.4" height="16" rx="0.6" />
+  <rect class="gold" x="6" y="25.4" width="20" height="2.4" rx="0.6" />
+</svg>

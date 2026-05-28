@@ -1,0 +1,12 @@
+# Tags live here, keyed by article slug (the post directory name), not in
+# frontmatter — so adding or reorganising tags never counts as an edit to a post.
+# Every published article must appear here with at least one tag.
+
+sample-plain-essay:
+  - software
+  - writing
+
+sample-build-log:
+  - tools
+  - build-log
+  - software

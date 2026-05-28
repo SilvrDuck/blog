@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contacts = [
+  { label: 'Email', href: 'mailto:hello@thvi.ch', text: 'hello@thvi.ch' },
+  { label: 'GitHub', href: 'https://github.com/SilvrDuck', text: 'github.com/SilvrDuck' },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/thibault-viglino',
+    text: 'linkedin.com/in/thibault-viglino',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Who writes thvi.ch, how it’s written, and how to get in touch."
+  canonical="/about"
+>
+  <main id="main" class="container about">
+    <h1>About</h1>
+
+    <p class="lede">
+      I’m Thibault Viglino. I write here occasionally — about software, architecture, machine
+      learning, and the tools in between. Rarely, but I try to make each piece worth the time it
+      takes to read.
+    </p>
+
+    <h2>How this is written</h2>
+    <p>
+      The writing is mine. I favour small, durable essays over a steady feed, and I’d rather publish
+      less than dilute. AI is used as a review tool — checking facts, catching inconsistencies and
+      errors — never to write the prose. If a sentence is here, I wrote it.
+    </p>
+
+    <h2>Get in touch</h2>
+    <ul class="contacts">
+      {
+        contacts.map((c) => (
+          <li>
+            <span class="contact-label">{c.label}</span>
+            <a href={c.href}>{c.text}</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="colophon">
+      The site is open source. Words are licensed
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>; the code is <a
+        href="https://github.com/SilvrDuck/blog">MIT</a
+      >.
+    </p>
+  </main>
+
+  <style>
+    .about h1 {
+      font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+      margin-bottom: var(--space-5);
+    }
+    .about h2 {
+      font-size: 1.3rem;
+      margin-top: var(--space-7);
+      margin-bottom: var(--space-3);
+    }
+    .lede {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: var(--measure);
+    }
+    .about p {
+      max-width: var(--measure);
+    }
+    .contacts {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: var(--space-2);
+    }
+    .contacts li {
+      display: flex;
+      gap: var(--space-3);
+      align-items: baseline;
+    }
+    .contact-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+      min-width: 5.5rem;
+    }
+    .colophon {
+      margin-top: var(--space-7);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</BaseLayout>

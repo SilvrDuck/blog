@@ -1,0 +1,160 @@
+---
+import { getPosts } from '../lib/posts';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const posts = await getPosts();
+---
+
+<aside class="sidebar" aria-label="Articles">
+  <div class="sidebar-panel" id="sidebar-panel">
+    <div class="search">
+      <label class="visually-hidden" for="sidebar-search">Search articles</label>
+      <input
+        id="sidebar-search"
+        type="search"
+        placeholder="Search title, summary, tags…"
+        autocomplete="off"
+        spellcheck="false"
+        data-search-input
+      />
+    </div>
+    <nav aria-label="All articles">
+      <ol class="article-list" data-article-list>
+        {
+          posts.map((post) => (
+            <li
+              class="article-item"
+              data-slug={post.slug}
+              data-haystack={`${post.title} ${post.tldr} ${post.tags.join(' ')}`.toLowerCase()}
+            >
+              <a href={post.url} aria-current={current === post.slug ? 'page' : undefined}>
+                <span class="article-title">{post.title}</span>
+                <span class="article-tldr">{post.tldr}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="no-results" data-no-results hidden>No articles match.</p>
+    </nav>
+  </div>
+</aside>
+<div class="sidebar-backdrop" data-sidebar-backdrop hidden></div>
+
+<script>
+  import '../scripts/sidebar-search.ts';
+</script>
+
+<style>
+  .sidebar-panel {
+    position: sticky;
+    top: var(--space-5);
+    max-height: calc(100vh - var(--space-7));
+    overflow-y: auto;
+    padding-right: var(--space-2);
+  }
+  .search input {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.7rem;
+  }
+  .article-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    display: grid;
+    gap: 1px;
+  }
+  .article-item a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .article-item a:hover {
+    color: var(--ink);
+    background: var(--paper-sunken);
+  }
+  .article-title {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+  .article-item a[aria-current='page'] {
+    color: var(--ink);
+    border-left-color: var(--accent-line);
+    font-weight: 600;
+  }
+  .article-tldr {
+    display: none;
+    margin-top: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--ink-faint);
+  }
+  /* Desktop only: reveal the TL;DR on hover/focus. Mobile shows it at the
+     article start and on the archive instead. */
+  @media (hover: hover) and (min-width: 56rem) {
+    .article-item a:hover .article-tldr,
+    .article-item a:focus-visible .article-tldr {
+      display: block;
+    }
+  }
+  .no-results {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  /* Below the reading breakpoint the sidebar becomes an off-canvas drawer. */
+  @media (max-width: 55.999rem) {
+    .sidebar-panel {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 50;
+      width: min(82vw, 20rem);
+      max-height: 100vh;
+      padding: var(--space-5);
+      background: var(--paper);
+      border-right: 1px solid var(--rule);
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+    .sidebar-panel.open {
+      transform: translateX(0);
+    }
+    .sidebar-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .sidebar-backdrop[hidden] {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar-panel {
+      transition: none;
+    }
+  }
+</style>

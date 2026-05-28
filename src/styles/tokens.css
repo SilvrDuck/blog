@@ -1,0 +1,107 @@
+/*
+ * Theme tokens. Light is the default (:root); the no-flash script resolves the
+ * stored choice (system/light/dark) to a concrete `data-theme` on <html> before
+ * paint, so the CSS only needs a light default and a dark override — no
+ * prefers-color-scheme duplication, and manual overrides win automatically.
+ *
+ * Identity: warm ink on warm paper, with a single struck-gold accent.
+ */
+:root {
+  color-scheme: light;
+
+  --paper: #faf8f4;
+  --paper-raised: #ffffff;
+  --paper-sunken: #f3efe7;
+
+  --ink: #1f1c18;
+  --ink-muted: #655d51;
+  --ink-faint: #736b5b;
+
+  --rule: #e7e0d4;
+  --rule-strong: #d8cfbe;
+
+  /* Struck gold — deep ochre for AA-contrast links on paper. */
+  --accent: #8a5a11;
+  --accent-hover: #6f480c;
+  --accent-line: #b07d2b;
+  --accent-soft: #f0e6d2;
+
+  --selection: #ecdcb6;
+  --shadow: 0 1px 2px rgba(31, 28, 24, 0.06), 0 8px 24px rgba(31, 28, 24, 0.05);
+
+  /* Typography */
+  --font-serif: 'Source Serif 4 Variable', Charter, 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --text-base: 1.1875rem; /* 19px reading size */
+  --leading: 1.72;
+  --measure: 66ch;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --sidebar-width: 17rem;
+  --radius: 6px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #15120d;
+  --paper-raised: #1d1a14;
+  --paper-sunken: #100e0a;
+
+  --ink: #ece5d7;
+  --ink-muted: #a79d8b;
+  --ink-faint: #8f8675;
+
+  --rule: #2c271d;
+  --rule-strong: #3a3327;
+
+  /* Gilt on a dark plaque. */
+  --accent: #d8a63f;
+  --accent-hover: #e7ba5c;
+  --accent-line: #d8a63f;
+  --accent-soft: #2a2316;
+
+  --selection: #4a3c1d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/*
+ * No-JS fallback only: the inline head script always sets `data-theme` before
+ * paint, so this matches just when scripts are off — honouring the OS scheme
+ * without a flash for everyone else.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --paper: #15120d;
+    --paper-raised: #1d1a14;
+    --paper-sunken: #100e0a;
+
+    --ink: #ece5d7;
+    --ink-muted: #a79d8b;
+    --ink-faint: #8f8675;
+
+    --rule: #2c271d;
+    --rule-strong: #3a3327;
+
+    --accent: #d8a63f;
+    --accent-hover: #e7ba5c;
+    --accent-line: #d8a63f;
+    --accent-soft: #2a2316;
+
+    --selection: #4a3c1d;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}

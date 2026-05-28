@@ -1,0 +1,92 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import ArticleMeta from '../components/ArticleMeta.astro';
+import ArticleNav from '../components/ArticleNav.astro';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  older: Post | null;
+  newer: Post | null;
+  canonical: string;
+}
+const { post, older, newer, canonical } = Astro.props;
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.tldr}
+  canonical={canonical}
+  ogImage={`/og/${post.slug}.png`}
+  ogType="article"
+>
+  <div class="reading">
+    <button
+      class="sidebar-toggle"
+      type="button"
+      data-sidebar-toggle
+      aria-controls="sidebar-panel"
+      aria-expanded="false"
+    >
+      Articles
+    </button>
+    <div class="reading-grid">
+      <Sidebar current={post.slug} />
+      <main id="main" class="reading-main">
+        <article>
+          <ArticleMeta post={post} />
+          <div class="article-body">
+            <slot />
+          </div>
+          <ArticleNav older={older} newer={newer} />
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/keyboard-nav.ts';
+    import '../scripts/mermaid.ts';
+  </script>
+
+  <style>
+    .reading {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: var(--space-6) var(--space-5);
+    }
+    .reading-grid {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+    .reading-main {
+      min-width: 0;
+    }
+    .article-body {
+      max-width: var(--measure);
+    }
+    .sidebar-toggle {
+      display: none;
+      margin-bottom: var(--space-4);
+      padding: 0.45rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--paper-raised);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    @media (max-width: 55.999rem) {
+      .reading-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-toggle {
+        display: inline-flex;
+      }
+    }
+  </style>
+</BaseLayout>
